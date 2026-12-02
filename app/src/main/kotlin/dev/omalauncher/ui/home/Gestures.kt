@@ -2,6 +2,7 @@ package dev.omalauncher.ui.home
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
 import androidx.annotation.StringRes
@@ -31,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import dev.omalauncher.LockService
 import dev.omalauncher.storage.LauncherData
+import dev.omalauncher.system.declares
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.LinuxState
@@ -149,6 +151,7 @@ class Gestures(
      */
     @SuppressLint("WrongConstant", "PrivateApi")
     private fun expandNotifications() {
+        if (!context.declares(Manifest.permission.EXPAND_STATUS_BAR)) return
         runCatching {
             val statusBar = context.getSystemService("statusbar") ?: error("no statusbar service")
             statusBar.javaClass.getMethod("expandNotificationsPanel").invoke(statusBar)

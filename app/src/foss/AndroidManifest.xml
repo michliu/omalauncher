@@ -11,6 +11,9 @@
          allows SMS only to the default messaging app; the Play build's sms("send", ...) opens the messaging app instead. -->
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- The notifications gesture pulls down the shade, as stock launchers do on a swipe down (Gestures.kt). Play
+         doesn't allow EXPAND_STATUS_BAR, so only the foss build has it, and the gesture checks declares() first. -->
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />
