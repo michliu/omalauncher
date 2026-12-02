@@ -85,7 +85,6 @@ enum class GestureAction(
  * [GestureAction]'s id (swiping down pulls down the notification shade by default), or "none".
  */
 class Gestures(
-    /** The app's, for home's error banner and settings, which say what a gesture opens. */
     internal val context: Context,
     private val style: StyleStore,
 ) {
@@ -167,7 +166,6 @@ class Gestures(
     }
 }
 
-/** The panel [choice] names, if it's one that runs; null for nothing, and a panel that's gone or broken. */
 internal fun Runtime.panelOf(choice: String) = choice.takeIf { it != Gestures.NONE }?.takeIf { widgets.panelInstance(it) != null }
 
 /** What [choice] is called in settings: nothing, an action's label, or the panel's name (its file's, while it has none). */
@@ -179,10 +177,6 @@ internal fun Runtime.gestureLabel(choice: String) =
                 ?: widgets.panels().firstOrNull { it.file.name == choice }?.name ?: choice.removeSuffix(".owl")
     }
 
-/**
- * Picked panels that don't compile, drawer.owl, keybar.owl and strip.owl, for home's error banner: without a tile, nothing else would say so,
- * and the drawer quietly shows another until they're fixed.
- */
 internal fun Runtime.gestureProblems(): List<Pair<String, List<String>>> {
     val context = gestures.context
     val drawer =
@@ -197,20 +191,13 @@ internal fun Runtime.gestureProblems(): List<Pair<String, List<String>>> {
             val spec = widgets.panels().firstOrNull { it.file.name == choice && it.error != null } ?: return@mapNotNull null
             spec.file.name to listOf(context.getString(R.string.gestures_until_fixed, what, spec.error!!.lineSequence().first()))
         }
-    // keybar.owl too: the stock keys stand in for it as quietly.
     val keys = widgets.specs.firstOrNull { it.file.name == WidgetEngine.KEYBAR && it.error != null }?.let { it.file.name to listOf(context.getString(R.string.gestures_keybar_until_fixed, it.error!!.lineSequence().first())) }
-    // strip.owl as well, while home shows a strip: the stock one stands in.
     val strip =
         widgets.specs.firstOrNull { it.file.name == WidgetEngine.STRIP && it.error != null && LauncherStyle.recentApps }
             ?.let { it.file.name to listOf(context.getString(R.string.gestures_strip_until_fixed, it.error!!.lineSequence().first())) }
     return panels + listOfNotNull(keys, strip)
 }
 
-/**
- * Dragging up opens the drawer under the finger and dragging down closes it, as on stock launchers: the panel
- * follows the drag and a fling or how far it got decides where it settles. Scrollables inside (a widget's
- * list, the recent apps strip) take their own direction first.
- */
 @Composable
 internal fun Modifier.drawerSwipe(
     state: LauncherState,
@@ -228,7 +215,6 @@ internal fun Modifier.drawerSwipe(
 /** What a drag on home turned out to be, decided by where the drawer is and which way it first moves. */
 private enum class HomeDrag { Undecided, Drawer, Pull, Action, Ignored }
 
-/** The drag under way: not state, nothing draws from it. */
 private class DragTrack {
     var kind = HomeDrag.Undecided
 
@@ -251,13 +237,12 @@ internal fun Modifier.homeSwipe(
 ): Modifier {
     val gestures = runtime.gestures
     val drawerShown by remember(state) { derivedStateOf { state.drawer.value > 0f } }
-    // Whether the drawer shows is only read when it matters: read here, it would recompose all of home (its Box is
-    // inline) each time the drawer opens or closes.
+    // Box is inline in Compose: reading whether the drawer shows here would recompose all of home each time it opens or closes.
     val drags = gestures.swipeUp != Gestures.NONE || gestures.swipeDown != Gestures.NONE || drawerShown
     val screenHeight = with(LocalDensity.current) { LocalConfiguration.current.screenHeightDp.dp.toPx() }
     val threshold = with(LocalDensity.current) { SwipeAction.toPx() }
     val drag = remember { DragTrack() }
-    // One drag handler, only turned on or off: a new one mid-swipe (as the drawer starts to show) would drop the drag.
+    // Compose drops a drag under way when its handler is replaced.
     return draggable(
         orientation = Orientation.Vertical,
         enabled = enabled && drags,
@@ -271,7 +256,6 @@ internal fun Modifier.homeSwipe(
                             state.drawer.value > 0f -> HomeDrag.Drawer
                             GestureAction.of(choice) != null -> HomeDrag.Action
                             dy < 0f && gestures.swipeUp != Gestures.NONE -> HomeDrag.Drawer
-                            // Picked as the drag starts: it comes down from out of sight above with the finger.
                             dy > 0f -> runtime.panelOf(gestures.swipeDown)?.let { name -> state.pulled = name; HomeDrag.Pull } ?: HomeDrag.Ignored
                             else -> HomeDrag.Ignored
                         }
@@ -324,7 +308,6 @@ internal fun Modifier.pullSwipe(state: LauncherState): Modifier {
                     available: Offset,
                     source: NestedScrollSource,
                 ): Offset {
-                    // Partly pushed up and dragged back down: it comes back before the list scrolls.
                     if (source != NestedScrollSource.UserInput || available.y <= 0f || state.pull.value >= 1f) return Offset.Zero
                     state.pullBy(available.y / screenHeight)
                     return Offset(0f, available.y)
@@ -364,11 +347,9 @@ internal fun Modifier.pullSwipe(state: LauncherState): Modifier {
 fun GesturesScreen(
     runtime: Runtime,
     onDismiss: () -> Unit,
-    /** Opens the agent on a panel, as settings › pages does on a face. */
     onAgent: (title: String, command: (bin: String) -> String) -> Unit,
 ) {
     val gestures = runtime.gestures
-    // A panel that doesn't compile is still listed, marked, so a pick that stopped working shows why.
     val panels = runtime.widgets.panels().map { it.file.name to if (it.program == null) stringResource(R.string.gestures_has_errors, it.name) else it.name }
     val actions = GestureAction.entries.map { it.id to stringResource(it.label) }
     val nothing = listOf(Gestures.NONE to stringResource(R.string.gestures_nothing))
@@ -389,7 +370,6 @@ fun GesturesScreen(
     }
 }
 
-/** Under a gesture opening a panel: [edit] starts the agent on its file, as one edits a face or a widget. */
 @Composable
 private fun EditPanel(
     runtime: Runtime,
@@ -399,10 +379,6 @@ private fun EditPanel(
     EditFile(runtime.widgets.panels().firstOrNull { it.file.name == choice } ?: return, onAgent)
 }
 
-/**
- * [edit] starts the agent on [spec]'s file, as one edits a face or a widget. The whole line takes it, file name too: the
- * keys' arrows then stop on it between the gestures, where a short [ edit ] at its start lost to the full row past it.
- */
 @Composable
 private fun EditFile(
     spec: WidgetSpec,
@@ -421,7 +397,6 @@ private fun EditFile(
     }
 }
 
-/** A gesture and what it opens; tapping that lists the others under it. [choices] are (saved value, label). */
 @Composable
 private fun GestureRow(
     label: String,
@@ -431,7 +406,6 @@ private fun GestureRow(
 ) {
     val context = LocalContext.current
     var open by remember { mutableStateOf(false) }
-    // A file name not among the panels (removed since): shown as it's saved, so the user sees it and picks another.
     val picked = choices.firstOrNull { it.first == current } ?: (current to stringResource(R.string.gestures_missing, current))
     Row(
         Modifier.card(onClick = { open = !open }),
