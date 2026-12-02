@@ -19,8 +19,9 @@
 5 app/src/main/kotlin/dev/omalauncher/InstantActivity.kt
 1 app/src/main/kotlin/dev/omalauncher/LinuxService.kt
 6 app/src/main/kotlin/dev/omalauncher/LinuxWindowActivity.kt
+8 app/src/main/kotlin/dev/omalauncher/LockService.kt
 4 app/src/main/kotlin/dev/omalauncher/LogText.kt
-4 app/src/main/kotlin/dev/omalauncher/MainActivity.kt
+6 app/src/main/kotlin/dev/omalauncher/MainActivity.kt
 1 app/src/main/kotlin/dev/omalauncher/PinShortcutActivity.kt
 9 app/src/main/kotlin/dev/omalauncher/Runtime.kt
 3 app/src/main/kotlin/dev/omalauncher/ShareInActivity.kt
@@ -89,7 +90,7 @@
 17 app/src/main/kotlin/dev/omalauncher/ui/KeyFocus.kt
 24 app/src/main/kotlin/dev/omalauncher/ui/Keyboard.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/PixelsNative.kt
-23 app/src/main/kotlin/dev/omalauncher/ui/Theme.kt
+24 app/src/main/kotlin/dev/omalauncher/ui/Theme.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/WindowInput.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/WindowManager.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/ZoomableImage.kt
@@ -99,9 +100,9 @@
 4 app/src/main/kotlin/dev/omalauncher/ui/files/FilesFs.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/files/FilesScreen.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/home/AppDrawer.kt
-3 app/src/main/kotlin/dev/omalauncher/ui/home/Gestures.kt
+42 app/src/main/kotlin/dev/omalauncher/ui/home/Gestures.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/home/Home.kt
-6 app/src/main/kotlin/dev/omalauncher/ui/home/HomeGrid.kt
+18 app/src/main/kotlin/dev/omalauncher/ui/home/HomeGrid.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/home/Launcher.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/home/LauncherState.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/home/LockCue.kt
@@ -178,7 +179,7 @@
 14 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Modes.kt
 2 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Motion.kt
 3 app/src/main/kotlin/dev/omalauncher/widgets/runtime/NotificationDots.kt
-4 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Notifications.kt
+13 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Notifications.kt
 11 app/src/main/kotlin/dev/omalauncher/widgets/runtime/PhoneCalendar.kt
 10 app/src/main/kotlin/dev/omalauncher/widgets/runtime/PhoneLocation.kt
 1 app/src/main/kotlin/dev/omalauncher/widgets/runtime/SecretBox.kt
