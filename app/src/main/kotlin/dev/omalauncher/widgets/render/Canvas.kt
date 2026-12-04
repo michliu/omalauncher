@@ -294,7 +294,9 @@ private class Painter(
 
     private var alpha = 1f
 
-    private val numbers = FloatArray(MAX_ARGS)
+    private val numbersByDepth = ArrayList<FloatArray>()
+
+    private var depth = 0
 
     fun eval(
         ev: dev.omalauncher.widgets.lang.Ev,
@@ -523,9 +525,22 @@ private class Painter(
         env: Env,
     ) {
         if (++ops > MAX_OPS) throw WidgetError("more than $MAX_OPS drawing calls in one frame")
+        if (depth == numbersByDepth.size) numbersByDepth += FloatArray(MAX_ARGS)
+        val v = numbersByDepth[depth++]
+        try {
+            drawOp(n, env, v)
+        } finally {
+            depth--
+        }
+    }
+
+    private fun DrawScope.drawOp(
+        n: WNode.Draw,
+        env: Env,
+        v: FloatArray,
+    ) {
         val values = if (n.op == "path" || n.op == "text" || n.op == "image" || n.op == "sprite" || n.op == "scene" || n.op == "model") 1 else 0
         val first = if (values > 0) eval(n.args[0], env) else Null
-        val v = numbers
         for (i in values until n.args.size) v[i] = n.args[i].num(env, 0.0).toFloat()
         if (n.op == "model") return model(n, env, first)
         val named = NamedArgs(n.named, env)
@@ -587,7 +602,7 @@ private class Painter(
                     is WidgetImage.Vector ->
                         drawIntoCanvas {
                             val tint = color?.let { c -> android.graphics.PorterDuffColorFilter(c, android.graphics.PorterDuff.Mode.SRC_IN) }
-                            drawPicture(it.nativeCanvas, image.picture, v[1].toFloat(), v[2].toFloat(), v[3].toFloat(), v[4].toFloat(), tint)
+                            drawPicture(it.nativeCanvas, image, v[1].toFloat(), v[2].toFloat(), v[3].toFloat(), v[4].toFloat(), tint)
                         }
                 }
                 return
@@ -823,7 +838,7 @@ private class Textures(
     fun bitmap(image: WidgetImage): android.graphics.Bitmap? =
         when (image) {
             is WidgetImage.Raster -> image.bitmap.asAndroidBitmap()
-            is WidgetImage.Vector -> svgBitmap(image.picture)
+            is WidgetImage.Vector -> svgBitmap(image)
         }
 
     fun shader(bitmap: android.graphics.Bitmap): android.graphics.BitmapShader {
@@ -835,12 +850,13 @@ private class Textures(
         }
     }
 
-    private fun svgBitmap(picture: android.graphics.Picture): android.graphics.Bitmap? {
+    private fun svgBitmap(image: WidgetImage.Vector): android.graphics.Bitmap? {
+        val picture = image.picture
         svgs[picture]?.let { return it }
         if (picture.width <= 0 || picture.height <= 0) return null
         val scale = SVG_TEXTURE_SIDE.toFloat() / maxOf(picture.width, picture.height)
         val bitmap = android.graphics.Bitmap.createBitmap(maxOf(1, (picture.width * scale).toInt()), maxOf(1, (picture.height * scale).toInt()), android.graphics.Bitmap.Config.ARGB_8888)
-        drawPicture(android.graphics.Canvas(bitmap), picture, 0f, 0f, bitmap.width.toFloat(), bitmap.height.toFloat())
+        drawPicture(android.graphics.Canvas(bitmap), image, 0f, 0f, bitmap.width.toFloat(), bitmap.height.toFloat())
         if (svgs.size >= MAX_KEPT) svgs.clear()
         svgs[picture] = bitmap
         return bitmap

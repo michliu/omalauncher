@@ -3,6 +3,7 @@ package dev.omalauncher.widgets.runtime
 import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Picture
+import android.graphics.RenderNode
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
@@ -17,7 +18,21 @@ import kotlin.math.ceil
 sealed interface WidgetImage {
     data class Raster(val bitmap: ImageBitmap) : WidgetImage
 
-    class Vector(val picture: Picture) : WidgetImage
+    class Vector(val picture: Picture) : WidgetImage {
+        private val recorded by lazy { RenderNode("svg").apply { setPosition(0, 0, picture.width, picture.height) } }
+
+        val node: RenderNode
+            get() =
+                recorded.apply {
+                    if (!hasDisplayList()) {
+                        try {
+                            beginRecording(picture.width, picture.height).drawPicture(picture)
+                        } finally {
+                            endRecording()
+                        }
+                    }
+                }
+    }
 }
 
 /** XML starts with '<' (after a BOM or blank space), which no PNG, JPEG or WebP does. */
@@ -42,7 +57,7 @@ fun decodeSvg(bytes: ByteArray): Picture? =
 
 fun drawPicture(
     canvas: Canvas,
-    picture: Picture,
+    image: WidgetImage.Vector,
     x: Float,
     y: Float,
     w: Float,
@@ -50,6 +65,7 @@ fun drawPicture(
     filter: android.graphics.ColorFilter? = null,
     alpha: Float = 1f,
 ) {
+    val picture = image.picture
     if (picture.width <= 0 || picture.height <= 0 || w <= 0 || h <= 0) return
     val save =
         if (filter != null || alpha < 1f) {
@@ -59,11 +75,13 @@ fun drawPicture(
         }
     canvas.translate(x, y)
     canvas.scale(w / picture.width, h / picture.height)
-    canvas.drawPicture(picture)
+    if (canvas.isHardwareAccelerated) canvas.drawRenderNode(image.node) else canvas.drawPicture(picture)
     canvas.restoreToCount(save)
 }
 
-class PicturePainter(private val picture: Picture) : Painter() {
+class PicturePainter(private val image: WidgetImage.Vector) : Painter() {
+    private val picture = image.picture
+
     private var filter: ColorFilter? = null
     private var alpha = 1f
 
@@ -80,7 +98,7 @@ class PicturePainter(private val picture: Picture) : Painter() {
     }
 
     override fun DrawScope.onDraw() {
-        drawIntoCanvas { drawPicture(it.nativeCanvas, picture, 0f, 0f, size.width, size.height, filter?.asAndroidColorFilter(), alpha) }
+        drawIntoCanvas { drawPicture(it.nativeCanvas, image, 0f, 0f, size.width, size.height, filter?.asAndroidColorFilter(), alpha) }
     }
 }
 
