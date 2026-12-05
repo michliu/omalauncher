@@ -18,6 +18,8 @@ double-tap = "controls.owl"    # on empty space; "none" by default
 Each one can run an action instead of opening a panel: `notifications`, `settings`, `style`, `store`, `agents`,
 `terminal` or `lock` (the screen, once the launcher's accessibility service is on).
 
+A double tap counts where no tile takes the taps: empty space, or a face whose touch handlers don't take them.
+
 The drawer is the panel picked for swiping up, else `drawer.owl`, else `.stock-drawer.owl`: the drawer as this
 launcher ships it, which it keeps that way. So a drawer that's removed or stops compiling never locks anyone out of
 their apps (a panel picked for swiping down that's broken opens nothing). Home's banner says which, and settings list it

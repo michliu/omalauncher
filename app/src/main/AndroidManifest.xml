@@ -425,20 +425,6 @@
             </intent-filter>
         </service>
 
-        <!-- The lock screen gesture: an accessibility service is the only way to lock without device-admin rights. -->
-        <service
-            android:name=".LockService"
-            android:exported="true"
-            android:label="Omalauncher lock screen"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility" />
-        </service>
-
         <service
             android:name=".LinuxService"
             android:exported="false"

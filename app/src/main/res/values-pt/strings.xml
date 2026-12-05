@@ -10,5 +10,4 @@
     <string name="activity_voice">Voz</string>
     <string name="activity_settings">Configurações</string>
     <string name="notification_listener">Widgets do Omalauncher</string>
-    <string name="lock_service_description">Bloqueia a tela quando o gesto de bloquear tela é usado na tela inicial. Omalauncher não lê nada por meio deste serviço.</string>
 </resources>

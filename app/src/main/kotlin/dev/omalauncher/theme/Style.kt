@@ -240,6 +240,12 @@ class Style(
                 "none",
                 "What double-tapping empty space on home does: \"none\" nothing, an action (\"notifications\", \"settings\", \"style\", \"store\", \"agents\", \"terminal\" or \"lock\"), or a panel's file name in ~/.config/omalauncher/widgets, which comes down from the top.",
             )
+        val DOUBLE_TAP =
+            Setting.Text(
+                "gestures.double-tap",
+                "none",
+                "What a double tap on home does where no tile or face takes the taps: \"none\" nothing, \"lock\" locks the screen (the launcher from GitHub and F-Droid, once its accessibility service is on in settings › gestures), or a panel's file name in ~/.config/omalauncher/widgets (\"my-panel.owl\") opens it; one that's gone or doesn't compile does nothing.",
+            )
     }
 
     @Immutable

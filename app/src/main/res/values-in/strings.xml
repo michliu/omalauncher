@@ -10,5 +10,4 @@
     <string name="activity_voice">Suara</string>
     <string name="activity_settings">Setelan</string>
     <string name="notification_listener">Widget Omalauncher</string>
-    <string name="lock_service_description">Mengunci layar saat gestur kunci layar digunakan di layar utama. Omalauncher tidak membaca apa pun melalui layanan ini.</string>
 </resources>

@@ -19,7 +19,6 @@
 5 app/src/main/kotlin/dev/omalauncher/InstantActivity.kt
 1 app/src/main/kotlin/dev/omalauncher/LinuxService.kt
 6 app/src/main/kotlin/dev/omalauncher/LinuxWindowActivity.kt
-8 app/src/main/kotlin/dev/omalauncher/LockService.kt
 4 app/src/main/kotlin/dev/omalauncher/LogText.kt
 6 app/src/main/kotlin/dev/omalauncher/MainActivity.kt
 1 app/src/main/kotlin/dev/omalauncher/PinShortcutActivity.kt
@@ -102,7 +101,7 @@
 2 app/src/main/kotlin/dev/omalauncher/ui/home/AppDrawer.kt
 42 app/src/main/kotlin/dev/omalauncher/ui/home/Gestures.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/home/Home.kt
-18 app/src/main/kotlin/dev/omalauncher/ui/home/HomeGrid.kt
+14 app/src/main/kotlin/dev/omalauncher/ui/home/HomeGrid.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/home/Launcher.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/home/LauncherState.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/home/LockCue.kt
@@ -185,7 +184,7 @@
 1 app/src/main/kotlin/dev/omalauncher/widgets/runtime/SecretBox.kt
 2 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Sim.kt
 2 app/src/main/kotlin/dev/omalauncher/widgets/runtime/SystemPanels.kt
-14 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Volume.kt
+13 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Volume.kt
 4 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetFonts.kt
 1 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetImage.kt
 8 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetImages.kt

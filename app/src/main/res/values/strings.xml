@@ -12,5 +12,4 @@
     <string name="activity_settings">Settings</string>
     <!-- In Android's notification access settings. -->
     <string name="notification_listener">Omalauncher widgets</string>
-    <string name="lock_service_description">Locks the screen when the lock screen gesture is used on the home screen. Omalauncher reads nothing through this service.</string>
 </resources>
