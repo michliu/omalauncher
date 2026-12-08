@@ -17,6 +17,9 @@ double-tap = "controls.owl"    # on empty space; "none" by default
 
 Each one can run an action instead of opening a panel: `notifications`, `settings`, `style`, `store`, `agents`,
 `terminal` or `lock` (the screen, once the launcher's accessibility service is on).
+The store has a section of panels too (settings › gestures › more panels in the store): installing one asks which
+gesture opens it. A store panel is `market-panel-<author>-<name>.owl`; docs/sharing.md says how to submit one.
+An app drawer goes in the store with `category: "drawer"` in its `meta`.
 
 A double tap counts where no tile takes the taps: empty space, or a face whose touch handlers don't take them.
 

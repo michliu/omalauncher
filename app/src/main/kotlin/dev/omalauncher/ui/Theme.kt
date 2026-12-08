@@ -119,12 +119,16 @@ object LauncherStyle {
 
     val recentApps get() = style[Style.RECENT_APPS]
 
+    val appAnimation get() = style[Style.APP_ANIMATION]
+
     val emptyPageLeft get() = style[Style.EMPTY_PAGE_LEFT]
 
     val emptyPageRight get() = style[Style.EMPTY_PAGE_RIGHT]
 
     /** The note on a home page without widgets saying to long-press for one. */
     val emptyPageHint get() = style[Style.EMPTY_PAGE_HINT]
+
+    val parallax get() = style[Style.PARALLAX]
     val homePage get() = style[Style.HOME_PAGE]
 
     val forceSinglePage get() = style[Style.FORCE_SINGLE_PAGE]
