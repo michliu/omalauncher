@@ -15,6 +15,7 @@
     <string name="settings_gestures">gesty</string>
     <!-- What swiping up and down on home open: a panel's name, or nothing. -->
     <string name="settings_gestures_subtitle">w górę: %1$s · w dół: %2$s</string>
+    <string name="settings_gestures_subtitle_double_tap">" · dwukrotne dotknięcie: %1$s"</string>
     <string name="settings_language">język</string>
     <!-- Following the language the phone is set to, rather than one picked here. -->
     <string name="settings_language_phone">język telefonu</string>

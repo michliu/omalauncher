@@ -219,4 +219,12 @@
     <string name="style_screens_frame">ramka</string>
     <string name="style_screens_wrap">cały ekran</string>
     <string name="style_screens_inset">z marginesem</string>
+    <string name="style_empty_page_hint">notatka pustej strony</string>
+    <string name="gestures_action_notifications">powiadomienia</string>
+    <string name="gestures_action_settings">ustawienia</string>
+    <string name="gestures_action_style">styl</string>
+    <string name="gestures_action_store">sklep z widżetami</string>
+    <string name="gestures_action_agents">agenci kodowania</string>
+    <string name="gestures_action_terminal">terminal</string>
+    <string name="gestures_action_lock">blokada ekranu</string>
 </resources>

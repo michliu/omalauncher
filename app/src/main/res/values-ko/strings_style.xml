@@ -213,4 +213,12 @@
     <string name="style_screens_frame">테두리</string>
     <string name="style_screens_wrap">전체 화면</string>
     <string name="style_screens_inset">여백</string>
+    <string name="style_empty_page_hint">빈 페이지 메모</string>
+    <string name="gestures_action_notifications">알림</string>
+    <string name="gestures_action_settings">설정</string>
+    <string name="gestures_action_style">스타일</string>
+    <string name="gestures_action_store">위젯 스토어</string>
+    <string name="gestures_action_agents">코딩 에이전트</string>
+    <string name="gestures_action_terminal">터미널</string>
+    <string name="gestures_action_lock">화면 잠금</string>
 </resources>
