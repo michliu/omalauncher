@@ -99,6 +99,7 @@ class WidgetEngine(
     private val hashes = java.util.concurrent.ConcurrentHashMap<String, String>()
 
     private val stateDir = File(context.filesDir, "widget-state")
+    private val pickedDir = File(context.filesDir, "widget-picked")
     val specs = mutableStateListOf<WidgetSpec>()
     /**
      * Observed: Linux coming up after the first load recomposes a tile that needs it before the reload starts its
@@ -475,6 +476,7 @@ class WidgetEngine(
         layout.remove(fileName)
         File(stateDir, "$fileName.json").delete()
         File(stateDir, "$fileName.secret").delete()
+        File(pickedDir, fileName).deleteRecursively()
         hashes.remove(fileName)
         File(checkDir, "$fileName.txt").delete()
         writeError(File(dir, fileName), null)
@@ -531,7 +533,7 @@ class WidgetEngine(
                 inboxDir.mkdirs()
                 markets.forEach { it.load() }
             }
-            // owl-check asks for a preview the launcher hasn't made yet by writing the file's hash to <file>.want.
+            // owl-check asks for a new preview by writing the file's hash to <file>.want, and takes the preview that's there once that's gone.
             checkObserver =
                 object : FileObserver(checkDir, CLOSE_WRITE or MOVED_TO) {
                     override fun onEvent(
@@ -548,9 +550,12 @@ class WidgetEngine(
                         if (path == null || !path.endsWith(".want")) return
                         val want = File(checkDir, path)
                         val hash = runCatching { want.readText().trim() }.getOrNull()
-                        want.delete()
                         val name = path.removeSuffix(".want")
-                        scope.launch { if (hash != null && hashes[name] == hash) requestPreview(name) }
+                        scope.launch {
+                            home.settle()
+                            if (hash != null && hashes[name] == hash) renewPreview(name, hash)
+                            withContext(Dispatchers.IO) { want.delete() }
+                        }
                     }
                 }.also { it.startWatching() }
             launch { for (name in previewQueue) preview(name) }
@@ -663,6 +668,7 @@ class WidgetEngine(
                     linux = { linux },
                     foreground = { (shownApps[name] ?: 0) > 0 || openScreen == name || name in shownPanels },
                     onRetract = { message -> retractError(spec.file, message) },
+                    pickedDir = File(pickedDir, name),
                 )
             prev?.let(inst::adopt)
             instances[spec.file.name] = inst
@@ -712,8 +718,6 @@ class WidgetEngine(
                 parts.getOrNull(1) == "set" -> inst.setState(parts.getOrNull(2).orEmpty(), Json.parseOrText(parts.getOrNull(3).orEmpty()))?.let { "error: $it" } ?: "ok"
                 else -> "error: unknown command '${parts.getOrNull(1).orEmpty()}'"
             }
-        // The picture owl-check has is of the widget before this: without its preview line, the next check asks for a new one.
-        if (reply == "ok") hashes[name]?.let { writeCheck(spec!!.file, it, "ok").join() }
         withContext(Dispatchers.IO) {
             runCatching { writeAtomically(File(inboxDir, "$id.done"), (reply + "\n").toByteArray()) }
         }
@@ -734,6 +738,16 @@ class WidgetEngine(
     @MainThread
     private fun requestPreview(name: String) {
         if (queued.add(name)) previewQueue.trySend(name)
+    }
+
+    @MainThread
+    private suspend fun renewPreview(
+        name: String,
+        hash: String,
+    ) {
+        val spec = specs.firstOrNull { it.file.name == name && it.program != null } ?: return
+        requestPreview(name)
+        writeCheck(spec.file, hash, "ok").join()
     }
 
     private suspend fun preview(name: String) {
@@ -774,9 +788,9 @@ class WidgetEngine(
             } finally {
                 previewing.remove(name)
             }
-        if (hashes[name] != hash) return
+        if (hashes[name] != hash || name in queued) return
         val line = if (ok) shownCells(cells).let { (c, r) -> "preview $hash ${c}x$r ${w}x$h" } else "preview-skipped $hash rendering failed"
-        val home = if (spec.isFace) null else layout.cell(name)?.let { "home $hash ${it.x} ${it.y} ${it.w} ${it.h}" }
+        val home = if (spec.isFace) null else layout.cell(name)?.let { listOfNotNull("home $hash ${it.x} ${it.y} ${it.w} ${it.h}", layout.grid?.let { (cols, rows) -> "$cols $rows" }).joinToString(" ") }
         writeCheck(spec.file, hash, "ok", listOfNotNull(line, screen, home).joinToString("\n"))
     }
 
@@ -800,7 +814,7 @@ class WidgetEngine(
             } finally {
                 previewing.remove(name)
             }
-        if (hashes[name] != hash) return
+        if (hashes[name] != hash || name in queued) return
         val tile =
             "preview-skipped $hash " +
                 when (spec.kind) {
@@ -973,8 +987,8 @@ class WidgetEngine(
     /**
      * Writes .check/<file>.txt for `owl-check`: `sha256 <hash>`, `result ok` or
      * `result error`, and once rendered, `preview <hash> <cells> <pixels>` or
-     * `preview-skipped <hash> <why>`, then `screen <hash> <pixels>` for a screen { } and `home <hash> <x> <y> <w> <h>`
-     * for a tile's cell on home. After the error file, in the same order,
+     * `preview-skipped <hash> <why>`, then `screen <hash> <pixels>` for a screen { } and `home <hash> <x> <y> <w> <h> <columns> <rows>`
+     * for a tile's cell on home and home's grid. After the error file, in the same order,
      * so a check that sees the hash also sees that version's errors.
      */
     private fun writeCheck(
@@ -1086,8 +1100,8 @@ class WidgetEngine(
 
         const val GUEST_GUIDE = ".config/omalauncher/AGENTS.md"
 
-        /** Global instructions of agents that don't read ~/AGENTS.md from a project of their own: Codex, OpenCode, Qwen Code. */
-        private val AGENT_GLOBAL_FILES = listOf(".codex/AGENTS.md", ".config/opencode/AGENTS.md", ".qwen/QWEN.md")
+        /** Global instructions of agents that don't read ~/AGENTS.md or ~/CLAUDE.md from a project of their own: Codex, OpenCode, Qwen Code, and Claude Code outside ~. */
+        private val AGENT_GLOBAL_FILES = listOf(".claude/CLAUDE.md", ".codex/AGENTS.md", ".config/opencode/AGENTS.md", ".qwen/QWEN.md")
 
         private val AGENT_GLOBAL_POINTER =
             """
