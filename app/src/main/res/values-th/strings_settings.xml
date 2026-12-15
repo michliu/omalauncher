@@ -9,6 +9,7 @@
     </plurals>
     <string name="settings_gestures">ท่าทางสัมผัส</string>
     <string name="settings_gestures_subtitle">ขึ้น: %1$s · ลง: %2$s</string>
+    <string name="settings_gestures_subtitle_double_tap">" · แตะสองครั้ง: %1$s"</string>
     <string name="settings_language">ภาษา</string>
     <string name="settings_language_phone">ภาษาของโทรศัพท์</string>
     <string name="settings_linux">linux</string>

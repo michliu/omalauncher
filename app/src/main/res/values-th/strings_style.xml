@@ -171,4 +171,12 @@
     <string name="style_wallpaper_like_home">เหมือนหน้าจอหลัก</string>
     <string name="style_wallpaper_image">รูปภาพ</string>
     <string name="style_wallpaper_lock_use">แสดงบนหน้าจอล็อก</string>
+    <string name="style_empty_page_hint">บันทึกหน้าเปล่า</string>
+    <string name="gestures_action_notifications">การแจ้งเตือน</string>
+    <string name="gestures_action_settings">การตั้งค่า</string>
+    <string name="gestures_action_style">สไตล์</string>
+    <string name="gestures_action_store">ร้านค้าวิดเจ็ต</string>
+    <string name="gestures_action_agents">เอเจนต์เขียนโค้ด</string>
+    <string name="gestures_action_terminal">เทอร์มินัล</string>
+    <string name="gestures_action_lock">ล็อกหน้าจอ</string>
 </resources>

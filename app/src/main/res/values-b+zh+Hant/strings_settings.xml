@@ -10,6 +10,7 @@
     </plurals>
     <string name="settings_gestures">手勢</string>
     <string name="settings_gestures_subtitle">上滑：%1$s · 下滑：%2$s</string>
+    <string name="settings_gestures_subtitle_double_tap">" · 雙擊：%1$s"</string>
     <string name="settings_language">語言</string>
     <string name="settings_language_phone">跟隨手機語言</string>
     <string name="settings_linux">linux</string>

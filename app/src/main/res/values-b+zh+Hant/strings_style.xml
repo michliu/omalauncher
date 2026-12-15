@@ -180,4 +180,12 @@
     <string name="style_wallpaper_like_home">與主畫面相同</string>
     <string name="style_wallpaper_image">圖片</string>
     <string name="style_wallpaper_lock_use">在鎖定畫面上顯示</string>
+    <string name="style_empty_page_hint">空白頁備註</string>
+    <string name="gestures_action_notifications">通知</string>
+    <string name="gestures_action_settings">設定</string>
+    <string name="gestures_action_style">外觀</string>
+    <string name="gestures_action_store">小工具商店</string>
+    <string name="gestures_action_agents">程式代理</string>
+    <string name="gestures_action_terminal">終端機</string>
+    <string name="gestures_action_lock">鎖定畫面</string>
 </resources>

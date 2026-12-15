@@ -173,4 +173,12 @@
     <string name="style_wallpaper_like_home">mint a kezdőképernyőn</string>
     <string name="style_wallpaper_image">kép</string>
     <string name="style_wallpaper_lock_use">megjelenítés a lezárási képernyőn</string>
+    <string name="style_empty_page_hint">üres oldal jegyzete</string>
+    <string name="gestures_action_notifications">értesítések</string>
+    <string name="gestures_action_settings">beállítások</string>
+    <string name="gestures_action_style">megjelenés</string>
+    <string name="gestures_action_store">widget-áruház</string>
+    <string name="gestures_action_agents">kódoló ügynökök</string>
+    <string name="gestures_action_terminal">terminál</string>
+    <string name="gestures_action_lock">képernyőzár</string>
 </resources>

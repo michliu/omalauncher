@@ -177,4 +177,12 @@
     <string name="style_wallpaper_like_home">stejná jako na ploše</string>
     <string name="style_wallpaper_image">obrázek</string>
     <string name="style_wallpaper_lock_use">zobrazit na obrazovce uzamčení</string>
+    <string name="style_empty_page_hint">poznámka prázdné stránky</string>
+    <string name="gestures_action_notifications">oznámení</string>
+    <string name="gestures_action_settings">nastavení</string>
+    <string name="gestures_action_style">vzhled</string>
+    <string name="gestures_action_store">obchod s widgety</string>
+    <string name="gestures_action_agents">kódovací agenti</string>
+    <string name="gestures_action_terminal">terminál</string>
+    <string name="gestures_action_lock">zámek obrazovky</string>
 </resources>
