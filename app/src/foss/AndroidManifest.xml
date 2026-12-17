@@ -14,6 +14,9 @@
     <!-- The notifications gesture pulls down the shade, as stock launchers do on a swipe down (Gestures.kt). Play
          doesn't allow EXPAND_STATUS_BAR, so only the foss build has it, and the gesture checks declares() first. -->
     <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
+    <!-- Widgets' android.steps, only after a tap on steps("request"); the step counter counts only while an app listens.
+         Play takes a build with it only after a health apps declaration, so the Play build doesn't have it yet. -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />

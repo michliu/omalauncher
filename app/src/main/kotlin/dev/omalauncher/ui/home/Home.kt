@@ -57,7 +57,11 @@ import androidx.compose.foundation.layout.systemBarsIgnoringVisibility
 import androidx.compose.foundation.layout.systemBars
 import dev.omalauncher.theme.Style
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.structuralEqualityPolicy
+import kotlinx.coroutines.CoroutineScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -101,16 +105,17 @@ import dev.omalauncher.ui.ExtraKeys
 import dev.omalauncher.ui.ExtraKeysHeight
 import dev.omalauncher.ui.HomeGap
 import dev.omalauncher.ui.KeyboardSink
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.MenuItems
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.extraKeysWanted
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.passesKeys
-import dev.omalauncher.ui.settings.SettingsPage
+import dev.omalauncher.SettingsPage
 import dev.omalauncher.ui.keyActivated
+import dev.omalauncher.apps.shortcutMenu
 
 @Composable
 fun HomeScreen(
@@ -210,37 +215,42 @@ fun HomeScreen(
         showPage = lastPage[screen] ?: homePage()
     }
     val listed = remember { arrayOf(slots) }
-    LaunchedEffect(pager.currentPage, slots, engine.loaded) {
-        if (!engine.loaded) return@LaunchedEffect
+    OnPage(pager, slots, engine.loaded) {
+        if (!engine.loaded) return@OnPage
         if (slots != listed[0]) {
             if (listed[0].isEmpty()) engine.activePage = slots.getOrNull(pager.currentPage)?.first() ?: 1
             listed[0] = slots
             val i = slotOf(engine.activePage)
             if (showPage == null && i >= 0 && i != pager.currentPage) {
                 pager.scrollToPage(i)
-                return@LaunchedEffect
+                return@OnPage
             }
         }
         engine.activePage = slots.getOrNull(pager.currentPage)?.first() ?: 1
         if (engine.layout.screen == shownScreen && showPage == null) lastPage[shownScreen] = engine.activePage
         state.currentPage = engine.activePage.takeIf { it >= 1 && !full(it) } ?: 1
     }
-    val shown = slots.getOrElse(pager.currentPage) { listOf(1) }
-    val faceTyping = shown.mapNotNull(::faceOn).any { f -> engine.instance(f.spec)?.let(terminals::typingIn) == true }
-    val faceShowing = shown.all(::full)
-    val statusBarAway = shown.all { faceOn(it)?.let { f -> engine.instance(f.spec) }?.showsStatusBar() == false }
+    val shown = remember(pager, engine) { derivedStateOf(structuralEqualityPolicy()) { currentSlots.getOrElse(pager.currentPage) { listOf(1) } } }
+    val faceTyping = remember(shown, terminals) { derivedStateOf { shown.value.mapNotNull(::faceOn).any { f -> engine.instance(f.spec)?.let(terminals::typingIn) == true } } }
+    val faceShowing by remember(shown) { derivedStateOf { shown.value.all(::full) } }
+    val statusBarAway by remember(shown) { derivedStateOf { shown.value.all { faceOn(it)?.let { f -> engine.instance(f.spec) }?.showsStatusBar() == false } } }
     LaunchedEffect(engine, shown) {
         snapshotFlow {
-            val showing = shown.flatMap(engine::itemsOn).filterIsInstance<WidgetItem>().mapNotNullTo(HashSet()) { engine.instance(it.spec) }
+            val showing = shown.value.flatMap(engine::itemsOn).filterIsInstance<WidgetItem>().mapNotNullTo(HashSet()) { engine.instance(it.spec) }
             showing to showing.filterTo(HashSet()) { it.holdsHome() }
         }.collect { (showing, holding) -> terminals.holdWidgets(showing, holding) }
     }
-    val fullSlots = slots.map { it.all(::full) }
+    val fullSlots by rememberUpdatedState(slots.map { it.all(::full) })
+    val faceShowingNow = faceShowing
+    val statusBarAwayNow = statusBarAway
     SideEffect {
-        state.faceShowing = faceShowing
-        state.statusBarAway = statusBarAway
+        state.faceShowing = faceShowingNow
+        state.statusBarAway = statusBarAwayNow
+    }
+    DisposableEffect(state, pager) {
         state.homeMoving = { pager.isScrollInProgress }
         state.barShift = { barShift(fullSlots, pager.currentPage + pager.currentPageOffsetFraction) }
+        onDispose {}
     }
     // Android passes the wallpaper offsets on to our live wallpaper.
     val view = LocalView.current
@@ -265,7 +275,7 @@ fun HomeScreen(
             }
         }
     }
-    LaunchedEffect(pager.currentPage) { terminals.deactivate() }
+    OnPage(pager) { terminals.deactivate() }
     val typing = terminals.active != null
     LaunchedEffect(typing) { if (!typing) terminals.keyboard?.hide() }
     DisposableEffect(state) {
@@ -351,7 +361,7 @@ fun HomeScreen(
             }
             .drawWithContent {
                 // Reading the keyboard's inset would draw this again on each frame it slides.
-                val keyboard = if (!terminals.typing || faceTyping) 0 else ime.getBottom(density)
+                val keyboard = if (!terminals.typing || faceTyping.value) 0 else ime.getBottom(density)
                 if (keyboard == 0) {
                     drawContent()
                 } else {
@@ -376,6 +386,7 @@ fun HomeScreen(
                     bottom = bars.getBottom(density) + if (side != null) 0 else barRoom.roundToPx(),
                 )
             }
+        val recognizer = rememberRecognizer()
         LeftToRight {
         HomeGrid(
             pager = pager,
@@ -428,7 +439,7 @@ fun HomeScreen(
                     EditBar {
                         val spec = if (item is WidgetItem) item.spec else (item as? Shortcut)?.owl?.let(engine.specs::app)
                         if (spec != null) EditAction(stringResource(R.string.home_edit)) { edit(spec) }
-                        if (spec != null && runtime.voice.canTalk) VoiceEditAction { editByVoice(spec) }
+                        if (spec != null && recognizer.value && runtime.voice.voiceAgents.isNotEmpty()) VoiceEditAction { editByVoice(spec) }
                         if (spec != null && !engine.isAgentWidget(spec)) {
                             EditAction(stringResource(R.string.home_share)) {
                                 state.editing = null
@@ -608,6 +619,15 @@ internal fun barShift(
 }
 
 @Composable
+private fun OnPage(
+    pager: PagerState,
+    vararg keys: Any?,
+    block: suspend CoroutineScope.() -> Unit,
+) {
+    LaunchedEffect(pager.currentPage, *keys, block = block)
+}
+
+@Composable
 private fun HomeTile(
     item: HomeItem,
     placed: Modifier,
@@ -631,6 +651,15 @@ private fun HomeTile(
             is Folder -> { -> arrange.folder = item.key }
         }
     var keyed by remember(item.key) { mutableStateOf(false) }
+    val dot by remember(item, runtime) {
+        derivedStateOf {
+            when (item) {
+                is Shortcut -> runtime.hasDot(item)
+                is Folder -> item.apps.any(runtime::hasDot)
+                is WidgetItem -> false
+            }
+        }
+    }
     val inside = remember(item.key) { FocusRequester() }
     val keyOpen: () -> Unit = if (item is WidgetItem && item.spec.program?.onTap == null) { { inside.requestFocus() } } else open
     val tile = placed.passesKeys(state.homeEntry).keyActivated(keyOpen, { state.editing = item.key }, inside) { keyed = it.hasFocus }
@@ -674,7 +703,7 @@ private fun HomeTile(
                 onTap = open,
                 paused = runtime.androidApps.paused(item.profile),
                 clone = runtime.androidApps.cloned(item.profile),
-                dot = runtime.hasDot(item),
+                dot = dot,
             )
         is Folder ->
             FolderTile(
@@ -684,7 +713,7 @@ private fun HomeTile(
                 focused = highlighted,
                 modifier = tile,
                 onTap = open,
-                dot = item.apps.any(runtime::hasDot),
+                dot = dot,
             )
     }
 }
