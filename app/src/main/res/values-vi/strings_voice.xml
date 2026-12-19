@@ -166,4 +166,8 @@
     <string name="voice_screen_on">agent có thể xem và dùng màn hình</string>
     <string name="voice_screen_off">agent không xem được màn hình</string>
     <string name="voice_screen_why">android chỉ cho agent xem màn hình qua một dịch vụ hỗ trợ tiếp cận. hãy bật dịch vụ của omalauncher trong danh sách vừa mở: agent sẽ đọc màn hình, và chỉ chạm, gõ trong các ứng dụng bạn cho phép. cùng dịch vụ đó khóa màn hình khi chạm hai lần</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, trên điện thoại này</string>
+    <string name="voice_sensevoice_about">SenseVoice nhận dạng tiếng Trung và tiếng Quảng Đông ngay trên điện thoại này: không cần mạng, không có tiếng bíp, có dấu câu. Dung lượng tải xuống %1$s. SenseVoice Small của nhóm FunAudioLLM thuộc Alibaba Group, theo FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">xóa SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice không hỗ trợ %1$s: trình nhận dạng của điện thoại sẽ nghe thay.</string>
 </resources>

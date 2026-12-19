@@ -15,6 +15,7 @@ import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import dev.omalauncher.BuildConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
+import com.k2fsa.sherpa.onnx.OfflineSenseVoiceModelConfig
 import com.k2fsa.sherpa.onnx.OfflineTransducerModelConfig
 import com.k2fsa.sherpa.onnx.SileroVadModelConfig
 import com.k2fsa.sherpa.onnx.Vad
@@ -29,12 +30,13 @@ import kotlin.math.sqrt
 
 /**
  * NVIDIA's Parakeet TDT 0.6B v3 through sherpa-onnx, with Silero VAD finding where each phrase ends. Parakeet knows
- * 25 European languages and picks the one it hears.
+ * 25 European languages and picks the one it hears; Chinese and Cantonese go to SenseVoice Small instead.
  */
 internal class Parakeet(
     private val context: Context,
     private val hold: Boolean,
     private val events: Events,
+    private val senseVoice: String? = null,
 ) {
     @MainThread
     interface Events {
@@ -85,7 +87,7 @@ internal class Parakeet(
 
     private fun run() {
         var error: String? = null
-        val loading = FutureTask { acquire(context) }
+        val loading = FutureTask { acquire(context, senseVoice) }
         try {
             listen(loading)
         } catch (e: Throwable) {
@@ -106,7 +108,8 @@ internal class Parakeet(
         val size = maxOf(AudioRecord.getMinBufferSize(RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_FLOAT), RATE * 4 * BUFFER_S)
         val record = AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_FLOAT, size)
         check(record.state == AudioRecord.STATE_INITIALIZED) { "the microphone can't be opened" }
-        val vad = Vad(null, VadModelConfig(sileroVadModelConfig = SileroVadModelConfig(model = File(ParakeetModel.dir(context), ParakeetModel.VAD).path, threshold = 0.5f, minSilenceDuration = PAUSE_S, minSpeechDuration = 0.15f, windowSize = WINDOW, maxSpeechDuration = 20f), sampleRate = RATE, numThreads = 1))
+        val vadDir = if (senseVoice != null) SenseVoiceModel.dir(context) else ParakeetModel.dir(context)
+        val vad = Vad(null, VadModelConfig(sileroVadModelConfig = SileroVadModelConfig(model = File(vadDir, ParakeetModel.VAD).path, threshold = 0.5f, minSilenceDuration = PAUSE_S, minSpeechDuration = 0.15f, windowSize = WINDOW, maxSpeechDuration = 20f), sampleRate = RATE, numThreads = 1))
         try {
             val began = SystemClock.elapsedRealtime()
             record.startRecording()
@@ -258,6 +261,7 @@ internal class Parakeet(
 
         private val lock = Any()
         private var loaded: OfflineRecognizer? = null
+        private var loadedKind: String? = null
 
         private var users = 0
         private val unloader = Handler(Looper.getMainLooper())
@@ -267,29 +271,52 @@ internal class Parakeet(
                     if (users > 0) return@Runnable
                     loaded?.release()
                     loaded = null
+                    loadedKind = null
                 }
                 Log.i(TAG, "model unloaded")
             }
 
-        private fun acquire(context: Context): OfflineRecognizer =
+        private fun acquire(
+            context: Context,
+            senseVoice: String?,
+        ): OfflineRecognizer =
             synchronized(lock) {
                 users++
                 unloader.removeCallbacks(unload)
+                val kind = senseVoice ?: "parakeet"
+                if (loaded != null && loadedKind != kind) {
+                    loaded?.release()
+                    loaded = null
+                    loadedKind = null
+                }
                 loaded ?: run {
                     val t = SystemClock.elapsedRealtime()
-                    val dir = File(ParakeetModel.dir(context), ParakeetModel.MODEL)
                     val config =
-                        OfflineRecognizerConfig(
-                            modelConfig =
-                                OfflineModelConfig(
-                                    transducer = OfflineTransducerModelConfig(encoder = "$dir/encoder.int8.onnx", decoder = "$dir/decoder.int8.onnx", joiner = "$dir/joiner.int8.onnx"),
-                                    tokens = "$dir/tokens.txt",
-                                    modelType = "nemo_transducer",
-                                    numThreads = THREADS,
-                                ),
-                        )
+                        if (senseVoice != null) {
+                            val dir = File(SenseVoiceModel.dir(context), SenseVoiceModel.MODEL)
+                            OfflineRecognizerConfig(
+                                modelConfig =
+                                    OfflineModelConfig(
+                                        senseVoice = OfflineSenseVoiceModelConfig(model = "$dir/model.int8.onnx", language = senseVoice, useInverseTextNormalization = true),
+                                        tokens = "$dir/tokens.txt",
+                                        numThreads = THREADS,
+                                    ),
+                            )
+                        } else {
+                            val dir = File(ParakeetModel.dir(context), ParakeetModel.MODEL)
+                            OfflineRecognizerConfig(
+                                modelConfig =
+                                    OfflineModelConfig(
+                                        transducer = OfflineTransducerModelConfig(encoder = "$dir/encoder.int8.onnx", decoder = "$dir/decoder.int8.onnx", joiner = "$dir/joiner.int8.onnx"),
+                                        tokens = "$dir/tokens.txt",
+                                        modelType = "nemo_transducer",
+                                        numThreads = THREADS,
+                                    ),
+                            )
+                        }
                     OfflineRecognizer(null, config).also {
                         loaded = it
+                        loadedKind = kind
                         Log.i(TAG, "model loaded in ${SystemClock.elapsedRealtime() - t}ms")
                     }
                 }
@@ -303,12 +330,17 @@ internal class Parakeet(
             context: Context,
             locale: Locale,
         ) {
-            if (!ParakeetModel.used(context, locale)) return
+            val senseVoice =
+                when {
+                    ParakeetModel.used(context, locale) -> null
+                    SenseVoiceModel.used(context, locale) -> locale.language
+                    else -> return
+                }
             val app = context.applicationContext
             keeper.execute {
                 if (kept) return@execute
                 kept = true
-                runCatching { acquire(app) }.onFailure { Log.w(TAG, "loading failed", it) }
+                runCatching { acquire(app, senseVoice) }.onFailure { Log.w(TAG, "loading failed", it) }
             }
         }
 

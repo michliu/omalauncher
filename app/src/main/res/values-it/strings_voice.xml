@@ -132,4 +132,8 @@
     <string name="voice_screen_on">l’agente può vedere e usare lo schermo</string>
     <string name="voice_screen_off">l’agente non vede lo schermo</string>
     <string name="voice_screen_why">android permette a un agente di vedere lo schermo solo con un servizio di accessibilità. attiva quello di omalauncher nell\'elenco che si apre: l\'agente legge lo schermo, e tocca e scrive solo nelle app che consenti. lo stesso servizio blocca lo schermo con il doppio tocco</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, su questo telefono</string>
+    <string name="voice_sensevoice_about">SenseVoice riconosce cinese e cantonese direttamente su questo telefono: offline, senza bip, con la punteggiatura. Un download di %1$s. SenseVoice Small, del team FunAudioLLM di Alibaba Group, con licenza FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">elimina SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice non conosce questa lingua (%1$s): si usa il riconoscimento del telefono.</string>
 </resources>

@@ -177,4 +177,8 @@
     <string name="voice_screen_on">يستطيع الوكيل رؤية الشاشة واستخدامها</string>
     <string name="voice_screen_off">لا يستطيع الوكيل رؤية الشاشة</string>
     <string name="voice_screen_why">لا يسمح android للوكيل برؤية الشاشة إلا عبر خدمة إمكانية الوصول. فعّل خدمة omalauncher في القائمة التي تُفتح: عندها يقرأ الوكيل الشاشة، وينقر ويكتب فقط في التطبيقات التي تسمح بها. الخدمة نفسها تقفل الشاشة عند النقر المزدوج</string>
+    <string name="voice_recognition_sensevoice">⁨SenseVoice⁩، على هذا الهاتف</string>
+    <string name="voice_sensevoice_about">يتعرف SenseVoice على الصينية والكانتونية على هذا الهاتف نفسه: بلا إنترنت، وبلا صفير، مع علامات الترقيم. حجم التنزيل ⁨%1$s⁩. نموذج SenseVoice Small من فريق FunAudioLLM في Alibaba Group، بموجب FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">حذف SenseVoice · ⁨%1$s⁩</string>
+    <string name="voice_sensevoice_language">لا يعرف SenseVoice اللغة ⁨%1$s⁩: تستمع خدمة الهاتف بدلا منه.</string>
 </resources>

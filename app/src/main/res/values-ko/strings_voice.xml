@@ -172,4 +172,8 @@
     <string name="voice_screen_on">에이전트가 화면을 보고 사용할 수 있습니다</string>
     <string name="voice_screen_off">에이전트가 화면을 볼 수 없습니다</string>
     <string name="voice_screen_why">Android에서 에이전트가 화면을 보려면 접근성 서비스가 필요합니다. 열리는 목록에서 omalauncher의 서비스를 사용 설정하세요. 그러면 에이전트가 화면을 읽고, 허용한 앱에서만 탭하고 입력합니다. 같은 서비스가 두 번 탭하면 화면을 잠급니다</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, 이 휴대전화에서</string>
+    <string name="voice_sensevoice_about">SenseVoice는 이 휴대전화에서 직접 중국어와 광둥어를 인식합니다. 오프라인으로, 신호음 없이, 문장부호까지 붙입니다. 다운로드 크기는 %1$s입니다. SenseVoice Small은 Alibaba Group의 FunAudioLLM 팀이 만들었으며 FunASR Model License v1.1을 따릅니다.</string>
+    <string name="voice_sensevoice_delete">SenseVoice 삭제 · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice은 %1$s을(를) 지원하지 않아 휴대전화의 음성 인식기가 대신 듣습니다.</string>
 </resources>

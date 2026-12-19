@@ -130,4 +130,8 @@
     <string name="voice_screen_on">智能体可以查看和使用屏幕</string>
     <string name="voice_screen_off">智能体无法查看屏幕</string>
     <string name="voice_screen_why">android 只允许智能体通过无障碍服务查看屏幕。请在打开的列表中开启 omalauncher 的服务：之后智能体会读取屏幕，并只在你允许的应用中点按和输入。同一个服务也会在双击时锁屏</string>
+    <string name="voice_recognition_sensevoice">SenseVoice，在这部手机上</string>
+    <string name="voice_sensevoice_about">SenseVoice 直接在这部手机上识别中文和粤语：离线运行，没有提示音，带标点符号。需要下载 %1$s。SenseVoice Small 由 Alibaba Group 的 FunAudioLLM 团队开发，依 FunASR Model License v1.1 授权。</string>
+    <string name="voice_sensevoice_delete">删除 SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice 不支持%1$s：改用手机自带的语音识别。</string>
 </resources>

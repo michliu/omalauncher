@@ -173,4 +173,9 @@
     <string name="voice_screen_on">the agent can see and use the screen</string>
     <string name="voice_screen_off">the agent can\'t see the screen</string>
     <string name="voice_screen_why">android lets an agent see the screen only through an accessibility service. turn on omalauncher\'s in the list that opens: the agent then reads the screen, and taps and types only in apps you allow. the same service locks the screen on double tap</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, on this phone</string>
+    <!-- Speech recognition in the voice settings for Chinese and Cantonese; %1$s is the download size. The last sentence is the model license attribution. -->
+    <string name="voice_sensevoice_about">SenseVoice recognizes Chinese and Cantonese on this phone itself: offline, without beeps, with punctuation. A %1$s download. SenseVoice Small by the FunAudioLLM team at Alibaba Group, under the FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">delete SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice doesn\'t know %1$s: the phone\'s recognizer listens instead.</string>
 </resources>

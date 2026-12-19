@@ -130,4 +130,8 @@
     <string name="voice_screen_on">เอเจนต์มองเห็นและใช้หน้าจอได้</string>
     <string name="voice_screen_off">เอเจนต์มองไม่เห็นหน้าจอ</string>
     <string name="voice_screen_why">android ให้เอเจนต์มองเห็นหน้าจอได้ผ่านบริการการช่วยเหลือพิเศษเท่านั้น เปิดบริการของ omalauncher ในรายการที่เปิดขึ้นมา แล้วเอเจนต์จะอ่านหน้าจอ และแตะและพิมพ์เฉพาะในแอปที่คุณอนุญาต บริการเดียวกันนี้ล็อกหน้าจอเมื่อแตะสองครั้ง</string>
+    <string name="voice_recognition_sensevoice">SenseVoice ในโทรศัพท์เครื่องนี้</string>
+    <string name="voice_sensevoice_about">SenseVoice จดจำภาษาจีนและกวางตุ้งในโทรศัพท์เครื่องนี้เอง: ใช้ได้แบบออฟไลน์ ไม่มีเสียงบี๊บ พร้อมเครื่องหมายวรรคตอน ดาวน์โหลด %1$s SenseVoice Small โดยทีม FunAudioLLM ของ Alibaba Group ภายใต้ FunASR Model License v1.1</string>
+    <string name="voice_sensevoice_delete">ลบ SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice ไม่รองรับ%1$s ระบบจดจำคำพูดของโทรศัพท์จะฟังแทน</string>
 </resources>

@@ -47,6 +47,7 @@ import dev.omalauncher.ui.ScreenAccessRow
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.voice.ModelFiles
 import dev.omalauncher.voice.ParakeetModel
+import dev.omalauncher.voice.SenseVoiceModel
 import dev.omalauncher.voice.Speaker
 import dev.omalauncher.voice.SupertonicModel
 import dev.omalauncher.voice.VoiceSession
@@ -209,17 +210,34 @@ internal fun VoiceSettings(
 @Composable
 private fun Recognition(locale: Locale) {
     val context = LocalContext.current
-    val model = ParakeetModel
-    val size = model.files.size(context, model.files.size)
-    OnDevice(
-        name = stringResource(R.string.voice_recognition),
-        files = model.files,
-        phone = stringResource(R.string.voice_recognition_phone),
-        own = stringResource(R.string.voice_recognition_parakeet),
-        about = stringResource(R.string.voice_parakeet_about, size),
-        delete = stringResource(R.string.voice_parakeet_delete, size),
-        unknown = if (!model.speaks(locale)) stringResource(R.string.voice_parakeet_language, AppLanguage.name(locale.language)) else null,
-    )
+    val parakeet = ParakeetModel
+    val senseVoice = SenseVoiceModel
+    val parakeetDownloaded = parakeet.files.changes.let { parakeet.files.downloaded(context) }
+    val senseVoiceDownloaded = senseVoice.files.changes.let { senseVoice.files.downloaded(context) }
+    if (!senseVoice.speaks(locale) || parakeetDownloaded) {
+        val size = parakeet.files.size(context, parakeet.files.size)
+        OnDevice(
+            name = stringResource(R.string.voice_recognition),
+            files = parakeet.files,
+            phone = stringResource(R.string.voice_recognition_phone),
+            own = stringResource(R.string.voice_recognition_parakeet),
+            about = stringResource(R.string.voice_parakeet_about, size),
+            delete = stringResource(R.string.voice_parakeet_delete, size),
+            unknown = if (!parakeet.speaks(locale)) stringResource(R.string.voice_parakeet_language, AppLanguage.name(locale.language)) else null,
+        )
+    }
+    if (senseVoice.speaks(locale) || senseVoiceDownloaded) {
+        val size = senseVoice.files.size(context, senseVoice.files.size)
+        OnDevice(
+            name = stringResource(R.string.voice_recognition),
+            files = senseVoice.files,
+            phone = stringResource(R.string.voice_recognition_phone),
+            own = stringResource(R.string.voice_recognition_sensevoice),
+            about = stringResource(R.string.voice_sensevoice_about, size),
+            delete = stringResource(R.string.voice_sensevoice_delete, size),
+            unknown = if (!senseVoice.speaks(locale)) stringResource(R.string.voice_sensevoice_language, AppLanguage.name(locale.language)) else null,
+        )
+    }
 }
 
 @Composable

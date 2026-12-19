@@ -130,4 +130,8 @@
     <string name="voice_screen_on">agen bisa melihat dan memakai layar</string>
     <string name="voice_screen_off">agen tidak bisa melihat layar</string>
     <string name="voice_screen_why">android hanya mengizinkan agen melihat layar lewat layanan aksesibilitas. aktifkan milik omalauncher di daftar yang terbuka: agen lalu membaca layar, dan mengetuk serta mengetik hanya di aplikasi yang kamu izinkan. layanan yang sama mengunci layar saat ketuk dua kali</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, di ponsel ini</string>
+    <string name="voice_sensevoice_about">SenseVoice mengenali bahasa Mandarin dan Kanton langsung di ponsel ini: offline, tanpa bunyi bip, dengan tanda baca. Unduhan %1$s. SenseVoice Small oleh tim FunAudioLLM di Alibaba Group, di bawah FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">hapus SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice tidak mengenal bahasa %1$s: pengenalan ucapan ponsel yang mendengarkan.</string>
 </resources>

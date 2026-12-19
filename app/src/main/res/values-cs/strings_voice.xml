@@ -133,4 +133,8 @@
     <string name="voice_screen_on">agent vidí obrazovku a může ji používat</string>
     <string name="voice_screen_off">agent obrazovku nevidí</string>
     <string name="voice_screen_why">android dovolí agentovi vidět obrazovku jen přes službu přístupnosti. zapněte tu od omalauncheru v seznamu, který se otevře: agent pak čte obrazovku a klepá a píše jen v aplikacích, které povolíte. stejná služba zamyká obrazovku dvojím klepnutím</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, v tomto telefonu</string>
+    <string name="voice_sensevoice_about">SenseVoice rozpoznává čínštinu a kantonštinu přímo v tomto telefonu: offline, bez pípání, s interpunkcí. Ke stažení: %1$s. SenseVoice Small od týmu FunAudioLLM ze skupiny Alibaba Group, pod licencí FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">smazat SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice tento jazyk nezná (%1$s): místo něj poslouchá rozpoznávání řeči telefonu.</string>
 </resources>

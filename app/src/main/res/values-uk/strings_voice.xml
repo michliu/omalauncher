@@ -133,4 +133,8 @@
     <string name="voice_screen_on">агент бачить екран і може ним користуватися</string>
     <string name="voice_screen_off">агент не бачить екрана</string>
     <string name="voice_screen_why">android дозволяє агенту бачити екран лише через службу спеціальних можливостей. увімкніть службу omalauncher у списку, що відкриється: агент читатиме екран, а торкатиметься й друкуватиме лише в дозволених вами застосунках. ця ж служба блокує екран подвійним торканням</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, на цьому телефоні</string>
+    <string name="voice_sensevoice_about">SenseVoice розпізнає китайську та кантонську просто на телефоні: без інтернету, без звукових сигналів, зі знаками пунктуації. Завантаження — %1$s. SenseVoice Small від команди FunAudioLLM з Alibaba Group, за ліцензією FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">видалити SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice не знає мову «%1$s»: замість нього слухає розпізнавання мовлення телефона.</string>
 </resources>

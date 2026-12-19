@@ -131,4 +131,8 @@
     <string name="voice_screen_on">der agent kann den bildschirm sehen und nutzen</string>
     <string name="voice_screen_off">der agent sieht den bildschirm nicht</string>
     <string name="voice_screen_why">android lässt einen agenten den bildschirm nur über eine bedienungshilfe sehen. schalte die von omalauncher in der liste ein, die sich öffnet: dann liest der agent den bildschirm und tippt und schreibt nur in apps, die du erlaubst. dieselbe bedienungshilfe sperrt den bildschirm beim doppeltippen</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, auf diesem smartphone</string>
+    <string name="voice_sensevoice_about">SenseVoice erkennt Chinesisch und Kantonesisch direkt auf diesem Smartphone: offline, ohne Pieptöne, mit Satzzeichen. Ein Download von %1$s. SenseVoice Small vom FunAudioLLM-Team der Alibaba Group, unter der FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">SenseVoice löschen · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice kann kein %1$s: stattdessen hört die Spracherkennung des Smartphones zu.</string>
 </resources>

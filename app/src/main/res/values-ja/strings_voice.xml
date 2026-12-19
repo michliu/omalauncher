@@ -130,4 +130,8 @@
     <string name="voice_screen_on">エージェントは画面を見て操作できます</string>
     <string name="voice_screen_off">エージェントは画面を見られません</string>
     <string name="voice_screen_why">android ではエージェントが画面を見るにはユーザー補助サービスが必要です。開いた一覧で omalauncher のサービスをオンにしてください。エージェントは画面を読み取り、許可したアプリでのみタップや入力をします。同じサービスがダブルタップで画面をロックします</string>
+    <string name="voice_recognition_sensevoice">SenseVoice（この端末で動作）</string>
+    <string name="voice_sensevoice_about">SenseVoice はこのスマートフォン上で中国語と広東語を認識します。オフラインで動作し、ビープ音もなく、句読点も付きます。ダウンロードサイズは %1$s です。SenseVoice Small は Alibaba Group の FunAudioLLM チームによるもので、FunASR Model License v1.1 のもとで提供されます。</string>
+    <string name="voice_sensevoice_delete">SenseVoice を削除 · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice は%1$sに対応していません。代わりにスマートフォンの音声認識を使います。</string>
 </resources>
