@@ -11,6 +11,7 @@
     </plurals>
     <string name="settings_gestures">gebaren</string>
     <string name="settings_gestures_subtitle">omhoog: %1$s · omlaag: %2$s</string>
+    <string name="settings_gestures_subtitle_double_tap">" · dubbeltikken: %1$s"</string>
     <string name="settings_language">taal</string>
     <string name="settings_language_phone">taal van de telefoon</string>
     <string name="settings_linux">linux</string>

@@ -11,6 +11,7 @@
     </plurals>
     <string name="settings_gestures">gesturi</string>
     <string name="settings_gestures_subtitle">în sus: %1$s · în jos: %2$s</string>
+    <string name="settings_gestures_subtitle_double_tap">" · atingere dublă: %1$s"</string>
     <string name="settings_language">limbă</string>
     <string name="settings_language_phone">limba telefonului</string>
     <string name="settings_linux">linux</string>

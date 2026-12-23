@@ -132,4 +132,8 @@
     <string name="voice_screen_off">de agent kan het scherm niet zien</string>
     <string name="voice_screen_why">android laat een agent het scherm alleen zien via een toegankelijkheidsservice. zet die van omalauncher aan in de lijst die opent: de agent leest dan het scherm, en tikt en typt alleen in apps die je toestaat. dezelfde service vergrendelt het scherm bij dubbeltikken</string>
     <string name="voice_message_waits">je bericht gaat naar %1$s zodra dit klaar is</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, op deze telefoon</string>
+    <string name="voice_sensevoice_about">SenseVoice herkent Chinees en Kantonees op deze telefoon zelf: offline, zonder piepjes, met leestekens. Een download van %1$s. SenseVoice Small van het FunAudioLLM-team van Alibaba Group, onder de FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">SenseVoice verwijderen · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice kent geen %1$s: de spraakherkenning van de telefoon luistert in plaats daarvan.</string>
 </resources>

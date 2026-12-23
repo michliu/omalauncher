@@ -179,4 +179,12 @@
     <string name="style_icons_smooth">netede</string>
     <string name="style_icons_pixel">pixelate</string>
     <string name="style_wallpaper_store">mai multe în magazin</string>
+    <string name="style_empty_page_hint">notă pe pagina goală</string>
+    <string name="gestures_action_notifications">notificări</string>
+    <string name="gestures_action_settings">setări</string>
+    <string name="gestures_action_style">stil</string>
+    <string name="gestures_action_store">magazin de widgeturi</string>
+    <string name="gestures_action_agents">agenți de programare</string>
+    <string name="gestures_action_terminal">terminal</string>
+    <string name="gestures_action_lock">blocare ecran</string>
 </resources>
