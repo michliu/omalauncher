@@ -137,4 +137,5 @@
     <string name="voice_sensevoice_about">SenseVoice распознаёт китайский и кантонский прямо на телефоне: без интернета, без звуковых сигналов, со знаками препинания. Загрузка — %1$s. SenseVoice Small от команды FunAudioLLM из Alibaba Group, по лицензии FunASR Model License v1.1.</string>
     <string name="voice_sensevoice_delete">удалить SenseVoice · %1$s</string>
     <string name="voice_sensevoice_language">SenseVoice не знает язык «%1$s»: вместо него слушает распознавание речи телефона.</string>
+    <string name="voice_message_waits">сообщение получит %1$s, когда это закончится</string>
 </resources>

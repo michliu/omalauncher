@@ -73,7 +73,7 @@
     <string name="voice_do_tool_unknown">use a tool</string>
     <!-- Said aloud when the agent asks to do something; %2$s is one of the voice_do_ phrases. -->
     <string name="voice_say_wants">%1$s wants to %2$s. Allow it?</string>
-    <!-- Said aloud while the agent works quietly. -->
+    <!-- Said aloud when the agent's work failed. -->
     <string name="voice_say_failed">Sorry, that didn\'t work.</string>
     <!-- In place of the agent's name when there is none. -->
     <string name="voice_the_agent">the agent</string>
@@ -178,4 +178,6 @@
     <string name="voice_sensevoice_about">SenseVoice recognizes Chinese and Cantonese on this phone itself: offline, without beeps, with punctuation. A %1$s download. SenseVoice Small by the FunAudioLLM team at Alibaba Group, under the FunASR Model License v1.1.</string>
     <string name="voice_sensevoice_delete">delete SenseVoice · %1$s</string>
     <string name="voice_sensevoice_language">SenseVoice doesn\'t know %1$s: the phone\'s recognizer listens instead.</string>
+    <!-- Under the steps while a message sent mid-task waits; %1$s is the agent, like Claude Code. -->
+    <string name="voice_message_waits">your message goes to %1$s when this is done</string>
 </resources>
