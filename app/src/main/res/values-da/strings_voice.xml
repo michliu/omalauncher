@@ -136,4 +136,8 @@
     <string name="voice_assistant_on">hold afbryderknappen nede, eller stryg ind fra et af de nederste hjørner for at tale oven på enhver app</string>
     <string name="voice_assistant_off">vælg %1$s som digital assistentapp. hold så afbryderknappen nede, eller stryg ind fra et af de nederste hjørner for at tale oven på enhver app</string>
     <string name="voice_assistant_texts">android giver også sin assistent dine sms\'er og din opkaldshistorik. widgets kan stadig ikke bruge dem, før du tillader det</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, på telefonen</string>
+    <string name="voice_sensevoice_about">SenseVoice genkender kinesisk og kantonesisk direkte på telefonen: offline, uden bip, med tegnsætning. Download på %1$s. SenseVoice Small af FunAudioLLM-teamet hos Alibaba Group, under FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">slet SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice kan ikke %1$s: telefonens talegenkendelse lytter i stedet.</string>
 </resources>

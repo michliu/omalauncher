@@ -10,6 +10,7 @@
     </plurals>
     <string name="settings_gestures">gester</string>
     <string name="settings_gestures_subtitle">upp: %1$s · ned: %2$s</string>
+    <string name="settings_gestures_subtitle_double_tap">" · dubbeltryck: %1$s"</string>
     <string name="settings_language">språk</string>
     <string name="settings_language_phone">telefonens språk</string>
     <string name="settings_linux">linux</string>

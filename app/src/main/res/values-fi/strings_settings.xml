@@ -11,6 +11,7 @@
     </plurals>
     <string name="settings_gestures">eleet</string>
     <string name="settings_gestures_subtitle">ylös: %1$s · alas: %2$s</string>
+    <string name="settings_gestures_subtitle_double_tap">" · kaksoisnapautus: %1$s"</string>
     <string name="settings_language">kieli</string>
     <string name="settings_language_phone">puhelimen kieli</string>
     <string name="settings_linux">linux</string>

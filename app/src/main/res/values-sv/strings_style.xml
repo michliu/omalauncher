@@ -163,4 +163,12 @@
     <string name="style_icons_smooth">mjuka</string>
     <string name="style_icons_pixel">pixliga</string>
     <string name="style_wallpaper_store">fler i butiken</string>
+    <string name="style_empty_page_hint">anteckning på tom sida</string>
+    <string name="gestures_action_notifications">aviseringar</string>
+    <string name="gestures_action_settings">inställningar</string>
+    <string name="gestures_action_style">stil</string>
+    <string name="gestures_action_store">widgetbutik</string>
+    <string name="gestures_action_agents">kodagenter</string>
+    <string name="gestures_action_terminal">terminal</string>
+    <string name="gestures_action_lock">lås skärmen</string>
 </resources>

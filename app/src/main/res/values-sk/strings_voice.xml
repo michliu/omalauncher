@@ -138,4 +138,8 @@
     <string name="voice_assistant_on">podržte vypínač alebo potiahnite z dolného rohu a hovorte nad ľubovoľnou aplikáciou</string>
     <string name="voice_assistant_off">vyberte %1$s ako digitálneho asistenta. potom podržte vypínač alebo potiahnite z dolného rohu a hovorte nad ľubovoľnou aplikáciou</string>
     <string name="voice_assistant_texts">android dá svojmu asistentovi aj prístup k vašim správam a histórii hovorov. widgety ich však môžu používať, až keď to povolíte</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, v tomto telefóne</string>
+    <string name="voice_sensevoice_about">SenseVoice rozpoznáva čínštinu a kantončinu priamo v tomto telefóne: offline, bez pípania, s interpunkciou. Na stiahnutie: %1$s. SenseVoice Small od tímu FunAudioLLM spoločnosti Alibaba Group, pod licenciou FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">vymazať SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice tento jazyk nepozná (%1$s): namiesto neho počúva rozpoznávanie reči telefónu.</string>
 </resources>

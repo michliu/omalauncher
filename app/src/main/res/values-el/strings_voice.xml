@@ -136,4 +136,8 @@
     <string name="voice_assistant_on">κράτα πατημένο το κουμπί λειτουργίας ή σύρε από μια κάτω γωνία προς τα μέσα για να μιλήσεις πάνω από οποιαδήποτε εφαρμογή</string>
     <string name="voice_assistant_off">διάλεξε %1$s ως εφαρμογή ψηφιακού βοηθού. μετά κράτα πατημένο το κουμπί λειτουργίας ή σύρε από μια κάτω γωνία προς τα μέσα για να μιλήσεις πάνω από οποιαδήποτε εφαρμογή</string>
     <string name="voice_assistant_texts">το android δίνει επίσης στον βοηθό του τα μηνύματα SMS και το ιστορικό κλήσεών σου. τα widget και πάλι δεν μπορούν να τα χρησιμοποιήσουν μέχρι να το επιτρέψεις</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, σε αυτό το τηλέφωνο</string>
+    <string name="voice_sensevoice_about">Το SenseVoice αναγνωρίζει κινέζικα και καντονέζικα στο ίδιο το τηλέφωνο: εκτός σύνδεσης, χωρίς μπιπ, με σημεία στίξης. Λήψη %1$s. SenseVoice Small από την ομάδα FunAudioLLM της Alibaba Group, υπό την άδεια FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">διαγραφή του SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">Το SenseVoice δεν ξέρει αυτή τη γλώσσα: %1$s. Ακούει η αναγνώριση ομιλίας του τηλεφώνου.</string>
 </resources>

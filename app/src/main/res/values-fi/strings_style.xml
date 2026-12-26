@@ -172,4 +172,12 @@
     <string name="style_icons_smooth">sileä</string>
     <string name="style_icons_pixel">pikseli</string>
     <string name="style_wallpaper_store">lisää kaupassa</string>
+    <string name="style_empty_page_hint">tyhjän sivun muistiinpano</string>
+    <string name="gestures_action_notifications">ilmoitukset</string>
+    <string name="gestures_action_settings">asetukset</string>
+    <string name="gestures_action_style">tyyli</string>
+    <string name="gestures_action_store">widgetkauppa</string>
+    <string name="gestures_action_agents">koodausagentit</string>
+    <string name="gestures_action_terminal">pääte</string>
+    <string name="gestures_action_lock">lukitse näyttö</string>
 </resources>

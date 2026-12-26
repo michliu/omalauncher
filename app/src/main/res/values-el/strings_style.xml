@@ -163,4 +163,12 @@
     <string name="style_icons_smooth">ομαλά</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">περισσότερες στο κατάστημα</string>
+    <string name="style_empty_page_hint">σημείωση κενής σελίδας</string>
+    <string name="gestures_action_notifications">ειδοποιήσεις</string>
+    <string name="gestures_action_settings">ρυθμίσεις</string>
+    <string name="gestures_action_style">εμφάνιση</string>
+    <string name="gestures_action_store">κατάστημα widget</string>
+    <string name="gestures_action_agents">πράκτορες κώδικα</string>
+    <string name="gestures_action_terminal">τερματικό</string>
+    <string name="gestures_action_lock">κλείδωμα οθόνης</string>
 </resources>

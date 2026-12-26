@@ -136,4 +136,8 @@
     <string name="voice_assistant_on">pidä virtapainiketta painettuna tai pyyhkäise alakulmasta, niin voit puhua minkä tahansa sovelluksen päällä</string>
     <string name="voice_assistant_off">valitse %1$s digitaaliseksi avustajasovellukseksi. pidä sitten virtapainiketta painettuna tai pyyhkäise alakulmasta, niin voit puhua minkä tahansa sovelluksen päällä</string>
     <string name="voice_assistant_texts">android antaa avustajalleen myös tekstiviestisi ja puheluhistoriasi. widgetit eivät silti voi käyttää niitä, ennen kuin sallit sen</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, tässä puhelimessa</string>
+    <string name="voice_sensevoice_about">SenseVoice tunnistaa kiinan ja kantoninkiinan itse tässä puhelimessa: ilman verkkoa ja piippauksia, välimerkkien kanssa. Ladattavaa %1$s. SenseVoice Small on Alibaba Groupin FunAudioLLM-tiimin, lisenssinä FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">poista SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice ei osaa tätä kieltä: %1$s. Sen sijaan kuuntelee puhelimen oma puheentunnistus.</string>
 </resources>

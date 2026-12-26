@@ -167,4 +167,12 @@
     <string name="style_icons_smooth">hladké</string>
     <string name="style_icons_pixel">pixelové</string>
     <string name="style_wallpaper_store">ďalšie v obchode</string>
+    <string name="style_empty_page_hint">poznámka na prázdnej stránke</string>
+    <string name="gestures_action_notifications">upozornenia</string>
+    <string name="gestures_action_settings">nastavenia</string>
+    <string name="gestures_action_style">vzhľad</string>
+    <string name="gestures_action_store">obchod s widgetmi</string>
+    <string name="gestures_action_agents">programovací agenti</string>
+    <string name="gestures_action_terminal">terminál</string>
+    <string name="gestures_action_lock">uzamknúť obrazovku</string>
 </resources>
