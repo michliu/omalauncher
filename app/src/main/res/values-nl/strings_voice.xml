@@ -136,4 +136,8 @@
     <string name="voice_sensevoice_about">SenseVoice herkent Chinees en Kantonees op deze telefoon zelf: offline, zonder piepjes, met leestekens. Een download van %1$s. SenseVoice Small van het FunAudioLLM-team van Alibaba Group, onder de FunASR Model License v1.1.</string>
     <string name="voice_sensevoice_delete">SenseVoice verwijderen · %1$s</string>
     <string name="voice_sensevoice_language">SenseVoice kent geen %1$s: de spraakherkenning van de telefoon luistert in plaats daarvan.</string>
+    <string name="voice_assistant">assistent van de telefoon</string>
+    <string name="voice_assistant_on">houd de aan/uit-knop ingedrukt of veeg vanuit een hoek onderaan om boven elke app te praten</string>
+    <string name="voice_assistant_off">kies %1$s als app voor digitale assistent. houd daarna de aan/uit-knop ingedrukt of veeg vanuit een hoek onderaan om boven elke app te praten</string>
+    <string name="voice_assistant_texts">android geeft de assistent ook toegang tot je sms’jes en gespreksgeschiedenis. widgets kunnen ze pas gebruiken als je het toestaat</string>
 </resources>

@@ -138,4 +138,8 @@
     <string name="voice_sensevoice_delete">удалить SenseVoice · %1$s</string>
     <string name="voice_sensevoice_language">SenseVoice не знает язык «%1$s»: вместо него слушает распознавание речи телефона.</string>
     <string name="voice_message_waits">сообщение получит %1$s, когда это закончится</string>
+    <string name="voice_assistant">ассистент телефона</string>
+    <string name="voice_assistant_on">удерживайте кнопку питания или проведите от нижнего угла, чтобы говорить поверх любого приложения</string>
+    <string name="voice_assistant_off">выберите %1$s как цифрового помощника. затем удерживайте кнопку питания или проведите от нижнего угла, чтобы говорить поверх любого приложения</string>
+    <string name="voice_assistant_texts">android также даёт ассистенту доступ к вашим sms и журналу звонков. виджеты не смогут их использовать, пока вы не разрешите</string>
 </resources>

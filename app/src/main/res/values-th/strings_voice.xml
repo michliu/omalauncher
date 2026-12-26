@@ -135,4 +135,8 @@
     <string name="voice_sensevoice_delete">ลบ SenseVoice · %1$s</string>
     <string name="voice_sensevoice_language">SenseVoice ไม่รองรับ%1$s ระบบจดจำคำพูดของโทรศัพท์จะฟังแทน</string>
     <string name="voice_message_waits">ข้อความของคุณจะส่งถึง %1$s เมื่องานนี้เสร็จ</string>
+    <string name="voice_assistant">ผู้ช่วยของโทรศัพท์</string>
+    <string name="voice_assistant_on">กดปุ่มเปิด/ปิดค้างไว้ หรือปัดจากมุมล่าง เพื่อพูดทับแอปใดก็ได้</string>
+    <string name="voice_assistant_off">เลือก %1$s เป็นแอปผู้ช่วยดิจิทัล แล้วกดปุ่มเปิด/ปิดค้างไว้ หรือปัดจากมุมล่าง เพื่อพูดทับแอปใดก็ได้</string>
+    <string name="voice_assistant_texts">android ยังให้ผู้ช่วยเข้าถึงข้อความ SMS และประวัติการโทรของคุณด้วย แต่วิดเจ็ตจะยังใช้ไม่ได้จนกว่าคุณจะอนุญาต</string>
 </resources>
