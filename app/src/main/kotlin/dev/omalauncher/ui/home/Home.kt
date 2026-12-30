@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import dev.omalauncher.ScreenAgent
+import dev.omalauncher.system.SystemShade
 import dev.omalauncher.widgets.FACE_PAGE
 import dev.omalauncher.widgets.isFacePage
 import dev.omalauncher.widgets.lang.OwlKind
@@ -191,6 +192,7 @@ fun HomeScreen(
                 "drawer" -> state.open()
                 "settings" -> state.show()
                 "lock" -> if (runtime.gestures.canLock && !ScreenAgent.lock()) state.show(SettingsPage.Permissions)
+                "notifications", "quick-settings" -> SystemShade.of(action)?.open(runtime.gestures.context)
                 else ->
                     action.removePrefix("page:").takeIf { it != action }?.toIntOrNull()?.let {
                         state.close()
@@ -327,6 +329,9 @@ fun HomeScreen(
     LaunchedEffect(terminals) {
         snapshotFlow { imeTarget.getBottom(density) == 0 && (terminals.keyboard?.wanted == true || terminals.field != null) }
             .collect { terminals.keyboardLeaving = it }
+    }
+    LaunchedEffect(arrange) {
+        snapshotFlow { arrange.naming && imeTarget.getBottom(density) > 0 }.collect { state.namingFolder = it }
     }
     var origin by remember { mutableStateOf(Offset.Zero) }
     val extraKeys = terminals.active != null && extraKeysWanted()

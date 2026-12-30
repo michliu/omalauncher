@@ -126,7 +126,7 @@ click, drag scrolls; apps with touch support (foot, GTK) get real touch.
 | --- | --- | --- |
 | Super+D | home | the app drawer |
 | Super+T | home | a terminal |
-| Super+Down | home | the swipe-down panel |
+| Super+Down | home | what swiping down opens |
 | Super+1..9 | home | home pages |
 | Super+W | Linux window | close it |
 | Super+Esc, gamepad B | Linux window, terminal tile | leave it without closing it, since Esc itself is theirs (the gamepad's buttons stay the launcher's) |
@@ -149,7 +149,7 @@ itself, so Omarchy's Super+Space and Super+Enter can't be used.
 ./scripts/fetch-proot.sh          # Termux's proot, built with patches/proot -> app/src/main/jniLibs (needs bsdtar, python3)
 JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech recognition -> app/libs (needs unzip)
 ./gradlew :app:installFossDebug
-# optional: skip the 830 MB download on the device
+# optional: skip the 830 MB download on the device; only the current image passes the signature check
 adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.omalauncher/files/
 ```
 

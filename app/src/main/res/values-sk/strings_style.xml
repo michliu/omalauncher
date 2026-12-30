@@ -175,4 +175,9 @@
     <string name="gestures_action_agents">programovací agenti</string>
     <string name="gestures_action_terminal">terminál</string>
     <string name="gestures_action_lock">uzamknúť obrazovku</string>
+    <string name="gestures_quick_settings">rýchle nastavenia</string>
+    <string name="gestures_swipe_down_left">potiahnutie nadol, ľavá polovica</string>
+    <string name="gestures_swipe_down_right">potiahnutie nadol, pravá polovica</string>
+    <string name="gestures_same">rovnako ako potiahnutie nadol</string>
+    <string name="gestures_app">aplikácia…</string>
 </resources>
