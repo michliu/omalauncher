@@ -139,4 +139,8 @@
     <string name="voice_assistant_texts">android svojem asistentu daje i vaše SMS poruke i povijest poziva. widgeti ih i dalje ne mogu koristiti dok to ne dopustite</string>
     <string name="voice_no_tts">na ovom telefonu nema pretvaranja teksta u govor: odgovori se ne čitaju naglas</string>
     <string name="voice_cant_read_aloud">odgovor nije bilo moguće pročitati naglas; je li instaliran glas za njegov jezik?</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, na ovom telefonu</string>
+    <string name="voice_sensevoice_about">SenseVoice prepoznaje kineski i kantonski na samom telefonu: bez interneta, bez zvučnih signala, s interpunkcijom. Preuzimanje: %1$s. SenseVoice Small tima FunAudioLLM iz Alibaba Group, pod licencom FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">izbriši SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice ne podržava ovaj jezik (%1$s): umjesto njega sluša prepoznavanje govora telefona.</string>
 </resources>

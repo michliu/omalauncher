@@ -139,4 +139,8 @@
     <string name="voice_assistant_texts">android també dona al seu assistent accés als teus SMS i a l\'historial de trucades. els widgets continuen sense poder-los usar fins que ho permetis</string>
     <string name="voice_no_tts">aquest telèfon no té text a parla: les respostes no es llegeixen en veu alta</string>
     <string name="voice_cant_read_aloud">no s\'ha pogut llegir la resposta en veu alta; hi ha una veu instal·lada per al seu idioma?</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, en aquest telèfon</string>
+    <string name="voice_sensevoice_about">SenseVoice reconeix el xinès i el cantonès en aquest mateix telèfon: sense connexió, sense xiulets, amb puntuació. Una descàrrega de %1$s. SenseVoice Small de l\'equip FunAudioLLM d\'Alibaba Group, amb la llicència FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">elimina SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice no coneix aquest idioma (%1$s): s\'usa el reconeixement de veu del telèfon.</string>
 </resources>

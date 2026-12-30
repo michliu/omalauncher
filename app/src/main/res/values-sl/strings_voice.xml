@@ -140,4 +140,8 @@
     <string name="voice_assistant_texts">android svojemu pomočniku omogoči tudi dostop do sporočil SMS in dnevnika klicev. pripomočki jih še vedno ne morejo uporabljati, dokler tega ne dovolite</string>
     <string name="voice_no_tts">v tem telefonu ni pretvorbe besedila v govor: odgovori se ne berejo na glas</string>
     <string name="voice_cant_read_aloud">odgovora ni bilo mogoče prebrati na glas; je nameščen glas za njegov jezik?</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, v tem telefonu</string>
+    <string name="voice_sensevoice_about">SenseVoice prepoznava kitajščino in kantonščino kar v tem telefonu: brez povezave, brez piskov, z ločili. Prenos: %1$s. SenseVoice Small ekipe FunAudioLLM pri Alibaba Group, pod licenco FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">izbriši SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice ne zna tega jezika (%1$s): namesto njega posluša prepoznavalnik telefona.</string>
 </resources>

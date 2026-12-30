@@ -170,4 +170,12 @@
     <string name="gestures_swipe_down_right">lliscar avall, meitat dreta</string>
     <string name="gestures_same">igual que lliscar avall</string>
     <string name="gestures_app">una aplicació…</string>
+    <string name="style_empty_page_hint">nota de pàgina buida</string>
+    <string name="gestures_action_notifications">notificacions</string>
+    <string name="gestures_action_settings">configuració</string>
+    <string name="gestures_action_style">estil</string>
+    <string name="gestures_action_store">botiga de widgets</string>
+    <string name="gestures_action_agents">agents de programació</string>
+    <string name="gestures_action_terminal">terminal</string>
+    <string name="gestures_action_lock">bloqueja la pantalla</string>
 </resources>

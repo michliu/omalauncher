@@ -11,6 +11,7 @@
     </plurals>
     <string name="settings_gestures">pokreti</string>
     <string name="settings_gestures_subtitle">gore: %1$s · dolje: %2$s</string>
+    <string name="settings_gestures_subtitle_double_tap">" · dvostruki dodir: %1$s"</string>
     <string name="settings_language">jezik</string>
     <string name="settings_language_phone">jezik telefona</string>
     <string name="settings_linux">linux</string>

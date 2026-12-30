@@ -168,4 +168,12 @@
     <string name="gestures_swipe_down_right">плъзгане надолу, дясна половина</string>
     <string name="gestures_same">като плъзгане надолу</string>
     <string name="gestures_app">приложение…</string>
+    <string name="style_empty_page_hint">бележка на празна страница</string>
+    <string name="gestures_action_notifications">известия</string>
+    <string name="gestures_action_settings">настройки</string>
+    <string name="gestures_action_style">стил</string>
+    <string name="gestures_action_store">магазин за уиджети</string>
+    <string name="gestures_action_agents">агенти за програмиране</string>
+    <string name="gestures_action_terminal">терминал</string>
+    <string name="gestures_action_lock">заключване на екрана</string>
 </resources>

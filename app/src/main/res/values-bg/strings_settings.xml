@@ -10,6 +10,7 @@
     </plurals>
     <string name="settings_gestures">жестове</string>
     <string name="settings_gestures_subtitle">нагоре: %1$s · надолу: %2$s</string>
+    <string name="settings_gestures_subtitle_double_tap">" · двойно докосване: %1$s"</string>
     <string name="settings_language">език</string>
     <string name="settings_language_phone">езикът на телефона</string>
     <string name="settings_linux">linux</string>

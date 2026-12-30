@@ -11,6 +11,7 @@
     </plurals>
     <string name="settings_gestures">gestos</string>
     <string name="settings_gestures_subtitle">amunt: %1$s · avall: %2$s</string>
+    <string name="settings_gestures_subtitle_double_tap">" · doble toc: %1$s"</string>
     <string name="settings_language">idioma</string>
     <string name="settings_language_phone">idioma del telèfon</string>
     <string name="settings_linux">linux</string>

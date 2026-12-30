@@ -138,4 +138,8 @@
     <string name="voice_assistant_texts">android дава на асистента си и вашите съобщения и история на обажданията. уиджетите пак не могат да ги използват, докато не разрешите</string>
     <string name="voice_no_tts">на този телефон няма синтезиран говор: отговорите не се четат на глас</string>
     <string name="voice_cant_read_aloud">отговорът не можа да се прочете на глас; инсталиран ли е глас за езика му?</string>
+    <string name="voice_recognition_sensevoice">SenseVoice, на този телефон</string>
+    <string name="voice_sensevoice_about">SenseVoice разпознава китайски и кантонски на самия телефон: офлайн, без звукови сигнали, с пунктуация. Изтегляне от %1$s. SenseVoice Small на екипа FunAudioLLM от Alibaba Group, под лиценза FunASR Model License v1.1.</string>
+    <string name="voice_sensevoice_delete">изтриване на SenseVoice · %1$s</string>
+    <string name="voice_sensevoice_language">SenseVoice не поддържа този език (%1$s): вместо него слуша разпознаването на телефона.</string>
 </resources>

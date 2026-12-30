@@ -172,4 +172,12 @@
     <string name="gestures_swipe_down_right">vlečenje navzdol, desna polovica</string>
     <string name="gestures_same">enako kot vlečenje navzdol</string>
     <string name="gestures_app">aplikacija…</string>
+    <string name="style_empty_page_hint">opomba na prazni strani</string>
+    <string name="gestures_action_notifications">obvestila</string>
+    <string name="gestures_action_settings">nastavitve</string>
+    <string name="gestures_action_style">slog</string>
+    <string name="gestures_action_store">trgovina s pripomočki</string>
+    <string name="gestures_action_agents">agenti za programiranje</string>
+    <string name="gestures_action_terminal">terminal</string>
+    <string name="gestures_action_lock">zakleni zaslon</string>
 </resources>
