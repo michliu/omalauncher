@@ -144,7 +144,7 @@ class StyleTest {
         assertEquals(emptyList<String>(), split.problems)
         assertEquals("notifications", split.style[Style.SWIPE_DOWN_LEFT])
         assertEquals("quick-settings", split.style[Style.SWIPE_DOWN_RIGHT])
-        assertEquals("none", split.style[Style.SWIPE_DOWN])
+        assertEquals("notifications", split.style[Style.SWIPE_DOWN])
     }
 
     @Test fun keyboardButtonShowsUnlessHidden() {
