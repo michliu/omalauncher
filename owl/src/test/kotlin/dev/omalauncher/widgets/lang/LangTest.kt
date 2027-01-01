@@ -1317,6 +1317,13 @@ class LangTest {
         }
     }
 
+    @Test fun numbersInARowInAPathNeedOwl37() {
+        val path = "widget {\n meta { owl: 37 }\n state grid = [[1, 2], [3, 4]]\n Text { text: grid.0.1 }\n}"
+        Compiler.compile(path)
+        assertTrue(compileError(path.replace("owl: 37", "owl: 36")).contains("owl 37"))
+        Compiler.compile("widget {\n state grid = [[1, 2], [3, 4]]\n Text { text: grid.0 + grid[0][1] }\n}")
+    }
+
     @Test fun chunkMakesRows() {
         val owl = "meta { owl: 11 }"
         assertEquals("[[1, 2], [3, 4], [5]]", text("chunk([1, 2, 3, 4, 5], 2)", owl))
@@ -2713,5 +2720,31 @@ class LangTest {
         assertEquals(OwlKind.App, OwlKind.of("app{"))
         assertEquals(OwlKind.Panel, OwlKind.of("// x\n".repeat(100_000) + "panel { }"))
         for (src in listOf("", "// only", "/* open", "faces { }", "{")) assertEquals(src, OwlKind.Widget, OwlKind.of(src))
+    }
+
+    @Test fun negativeZeroEqualsZero() {
+        assertEquals("true", text("-n == 0", "state n = 0"))
+        assertEquals("true", text("contains([0], 0 * -1)"))
+        assertEquals("0", text("indexOf([0], 0 * -1)"))
+        assertEquals("1", text("len(unique([0, 0 * -1]))"))
+        assertEquals("false", text("0 != -0"))
+    }
+
+    @Test fun numbersInAPathGoOneLevelEach() {
+        assertEquals("2", text("[[1, 2], [3, 4]].0.1", "meta { owl: 37 }"))
+        assertEquals("4", text("[[[1], [2]], [[3], [4]]].1.1.0", "meta { owl: 37 }"))
+        assertEquals("0.1", text("[0.1].0"))
+    }
+
+    @Test fun aMonthWithoutADayIsItsFirst() {
+        assertEquals("2025-10-01", text("fmtTime(parseTime(\"Oct 2025\", \"MMM yyyy\"), \"yyyy-MM-dd\")", owl9))
+        assertEquals("2027-02-01", text("fmtTime(parseTime(\"02/2027\", \"MM/yyyy\"), \"yyyy-MM-dd\")", owl9))
+    }
+
+    @Test fun historyOutlivesARestartNextToAFileSource() {
+        val p = Compiler.compile("widget \"t\" {\nmeta { owl: 4 }\nsource log = file(\"~/x.log\")\nsource x = clock every 10s\nlet h = history(x, 5) persist\nText { text: x }\n}")
+        val saved = "{\"v\":1,\"savedAt\":1000,\"values\":{\"h\":[1,2]}}"
+        assertEquals(1, PersistedValues.decode(p, saved, 1001.0).size)
+        assertEquals(0, PersistedValues.decode(p, saved, 1100.0).size)
     }
 }

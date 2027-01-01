@@ -295,8 +295,12 @@ fun HomeScreen(
         onDispose { state.onHomeAgain = {} }
     }
     LaunchedEffect(state.requestedPage) {
-        state.requestedPage?.let { slotOf(it).takeIf { i -> i >= 0 }?.let { i -> pager.animateScrollToPage(i) } }
-        state.requestedPage = null
+        val page = state.requestedPage ?: return@LaunchedEffect
+        try {
+            slotOf(page).takeIf { it >= 0 }?.let { pager.animateScrollToPage(it) }
+        } finally {
+            if (state.requestedPage == page) state.requestedPage = null
+        }
     }
 
     fun remove(item: HomeItem) {
@@ -749,7 +753,7 @@ fun linuxPhase(runtime: Runtime): LinuxPhase {
     val bootstrap = runtime.bootstrap
     val phases = remember(bootstrap) { bootstrap.state.phases() }
     val initial = remember(bootstrap) { linuxPhase(bootstrap.state.value) }
-    return phases.collectAsState(initial).value.stopped(runtime.linuxStopped)
+    return phases.collectAsState(initial).value.stopped(runtime.linux.stopped)
 }
 
 internal fun LinuxPhase.stopped(stopped: Boolean) = if (stopped && this == LinuxPhase.Installed) LinuxPhase.Stopped else this
